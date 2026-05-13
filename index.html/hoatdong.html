@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Hoạt động | Nguyễn Trọng Văn</title>
+
+    <!-- Bootstrap -->
+
+    <link rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <!-- Google Font -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        :root{
+
+            --bg:#071421;
+
+            --glass:rgba(255,255,255,0.05);
+
+            --border:rgba(255,255,255,0.08);
+
+            --primary:#00c6ff;
+
+            --secondary:#0066ff;
+
+            --text:#d1d5db;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071421,
+                    #0b1f32,
+                    #091725
+                );
+
+            font-family:'Poppins',sans-serif;
+
+            color:white;
+
+            overflow-x:hidden;
+        }
+
+        /* ================= BACKGROUND ================= */
+
+        body::before{
+
+            content:"";
+
+            position:fixed;
+
+            width:500px;
+            height:500px;
+
+            background:#00c6ff;
+
+            filter:blur(180px);
+
+            top:-220px;
+            left:-180px;
+
+            opacity:0.15;
+
+            z-index:-1;
+
+            animation:float1 8s ease infinite;
+        }
+
+        body::after{
+
+            content:"";
+
+            position:fixed;
+
+            width:450px;
+            height:450px;
+
+            background:#7c4dff;
+
+            filter:blur(180px);
+
+            bottom:-220px;
+            right:-180px;
+
+            opacity:0.15;
+
+            z-index:-1;
+
+            animation:float2 10s ease infinite;
+        }
+
+        /* ================= SCROLLBAR ================= */
+
+        ::-webkit-scrollbar{
+            width:8px;
+        }
+
+        ::-webkit-scrollbar-thumb{
+
+            background:
+                linear-gradient(
+                    #00c6ff,
+                    #0066ff
+                );
+
+            border-radius:20px;
+        }
+
+        /* ================= MOBILE BUTTON ================= */
+
+        .menu-toggle{
+
+            display:none;
+
+            position:fixed;
+
+            top:20px;
+            left:20px;
+
+            width:52px;
+            height:52px;
+
+            border:none;
+
+            border-radius:16px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            color:white;
+
+            font-size:22px;
+
+            z-index:1200;
+
+            cursor:pointer;
+
+            box-shadow:
+                0 0 20px rgba(0,191,255,0.4);
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar{
+
+            position:fixed;
+
+            top:0;
+            left:0;
+
+            width:290px;
+            height:100vh;
+
+            padding:25px 18px;
+
+            background:
+                rgba(5,18,30,0.95);
+
+            backdrop-filter:blur(20px);
+
+            border-right:
+                1px solid var(--border);
+
+            overflow-y:auto;
+
+            z-index:1000;
+
+            transition:0.4s;
+        }
+
+/* ================= PROFILE ================= */
+
+.profile{
+
+    text-align:center;
+
+    margin-bottom:35px;
+}
+
+/* KHUNG LOGO */
+
+.logo-frame{
+
+    width:125px;
+    height:165px;
+
+    margin:auto;
+
+    padding:4px;
+
+    border-radius:38px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #00cfff,
+            #0066ff
+        );
+
+    box-shadow:
+        0 0 25px rgba(0,198,255,0.6),
+        0 0 50px rgba(0,102,255,0.35);
+
+    transition:0.5s;
+
+    position:relative;
+}
+
+.logo-frame::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-3px;
+
+    border-radius:40px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0,198,255,0.5),
+            rgba(0,102,255,0.2)
+        );
+
+    filter:blur(12px);
+
+    z-index:-1;
+}
+
+.logo-frame:hover{
+
+    transform:
+        translateY(-5px)
+        scale(1.03);
+}
+
+/* ẢNH */
+
+.logo-frame img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:34px;
+
+    display:block;
+}
+
+/* TÊN */
+
+.profile h2{
+
+    margin-top:18px;
+
+    font-size:22px;
+
+    line-height:1.1;
+
+    font-weight:800;
+
+    color:#00c6ff;
+
+    text-shadow:
+        0 0 12px rgba(0,198,255,0.5);
+}
+
+        /* ================= MENU ================= */
+
+        .menu{
+            list-style:none;
+        }
+
+        .menu li{
+            margin-bottom:16px;
+        }
+
+        .menu li a{
+
+            display:flex;
+
+            align-items:center;
+
+            gap:14px;
+
+            padding:16px 22px;
+
+            border-radius:22px;
+
+            text-decoration:none;
+
+            color:white;
+
+            font-size:16px;
+
+            font-weight:500;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            transition:0.35s;
+
+            position:relative;
+
+            overflow:hidden;
+        }
+
+        .menu li a::before{
+
+            content:"";
+
+            position:absolute;
+
+            inset:0;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(0,198,255,0.18),
+                    rgba(0,102,255,0.18)
+                );
+
+            opacity:0;
+
+            transition:0.4s;
+        }
+
+        .menu li a:hover::before,
+        .menu li.active a::before{
+
+            opacity:1;
+        }
+
+        .menu li a:hover,
+        .menu li.active a{
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            transform:translateX(6px);
+
+            box-shadow:
+                0 0 25px rgba(0,198,255,0.35);
+        }
+
+        .menu li a i{
+
+            width:24px;
+
+            text-align:center;
+
+            font-size:18px;
+
+            z-index:2;
+        }
+
+        .menu li a span{
+            z-index:2;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main{
+
+            margin-left:310px;
+
+            padding:40px;
+        }
+
+        /* ================= GLASS BOX ================= */
+
+        .glass{
+
+            background:
+                var(--glass);
+
+            backdrop-filter:blur(15px);
+
+            border:
+                1px solid var(--border);
+
+            border-radius:32px;
+
+            padding:55px;
+
+            margin-bottom:35px;
+
+            box-shadow:
+                0 10px 35px rgba(0,0,0,0.3);
+
+            animation:fadeIn 1s ease;
+        }
+
+        /* ================= TITLE ================= */
+
+        .title{
+
+            text-align:center;
+
+            font-size:55px;
+
+            font-weight:800;
+
+            margin-bottom:18px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #00c6ff,
+                    #7c4dff
+                );
+
+            -webkit-background-clip:text;
+
+            -webkit-text-fill-color:transparent;
+        }
+
+        .desc{
+
+            text-align:center;
+
+            color:var(--text);
+
+            line-height:1.9;
+
+            font-size:17px;
+
+            max-width:850px;
+
+            margin:auto;
+
+            margin-bottom:45px;
+        }
+
+        /* ================= VIDEO ================= */
+
+        .video-box{
+
+            overflow:hidden;
+
+            border-radius:30px;
+
+            margin-bottom:45px;
+
+            border:
+                1px solid var(--border);
+
+            position:relative;
+        }
+
+        video{
+
+            width:100%;
+
+            border-radius:30px;
+
+            transition:0.5s;
+        }
+
+        video:hover{
+
+            transform:scale(1.01);
+        }
+
+        /* ================= AUDIO ================= */
+
+        .audio-box{
+
+            text-align:center;
+
+            margin-bottom:50px;
+        }
+
+        audio{
+
+            width:100%;
+
+            max-width:650px;
+
+            border-radius:20px;
+        }
+
+        /* ================= ACTIVITY GRID ================= */
+
+        .activity-grid{
+
+            display:grid;
+
+            grid-template-columns:
+                repeat(auto-fit,minmax(260px,1fr));
+
+            gap:25px;
+        }
+
+        /* ================= CARD ================= */
+
+        .activity-card{
+
+            position:relative;
+
+            overflow:hidden;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            border:
+                1px solid var(--border);
+
+            border-radius:28px;
+
+            padding:35px 28px;
+
+            text-align:center;
+
+            transition:0.4s;
+        }
+
+        .activity-card::before{
+
+            content:"";
+
+            position:absolute;
+
+            top:0;
+            left:-100%;
+
+            width:100%;
+            height:100%;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    transparent,
+                    rgba(255,255,255,0.08),
+                    transparent
+                );
+
+            transition:0.8s;
+        }
+
+        .activity-card:hover::before{
+
+            left:100%;
+        }
+
+        .activity-card:hover{
+
+            transform:
+                translateY(-10px)
+                scale(1.02);
+
+            box-shadow:
+                0 10px 30px rgba(0,198,255,0.2);
+        }
+
+        .activity-icon{
+
+            width:85px;
+            height:85px;
+
+            margin:auto;
+
+            margin-bottom:20px;
+
+            border-radius:50%;
+
+            display:flex;
+
+            align-items:center;
+
+            justify-content:center;
+
+            font-size:38px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0,198,255,0.15),
+                    rgba(124,77,255,0.15)
+                );
+
+            border:
+                1px solid rgba(255,255,255,0.08);
+        }
+
+        .activity-card h3{
+
+            font-size:24px;
+
+            color:var(--primary);
+
+            margin-bottom:14px;
+
+            font-weight:600;
+        }
+
+        .activity-card p{
+
+            color:var(--text);
+
+            line-height:1.8;
+
+            font-size:15px;
+        }
+
+        /* ================= TIMELINE ================= */
+
+        .timeline-title{
+
+            text-align:center;
+
+            margin-top:70px;
+
+            margin-bottom:35px;
+
+            font-size:38px;
+
+            font-weight:700;
+
+            color:var(--primary);
+        }
+
+        .timeline{
+
+            position:relative;
+
+            margin-top:20px;
+        }
+
+        .timeline::before{
+
+            content:"";
+
+            position:absolute;
+
+            left:50%;
+
+            width:4px;
+
+            height:100%;
+
+            background:
+                linear-gradient(
+                    #00c6ff,
+                    #7c4dff
+                );
+
+            transform:translateX(-50%);
+        }
+
+        .timeline-item{
+
+            width:50%;
+
+            padding:20px 40px;
+
+            position:relative;
+        }
+
+        .timeline-item:nth-child(odd){
+
+            left:0;
+
+            text-align:right;
+        }
+
+        .timeline-item:nth-child(even){
+
+            left:50%;
+        }
+
+        .timeline-content{
+
+            background:
+                rgba(255,255,255,0.05);
+
+            border:
+                1px solid var(--border);
+
+            padding:25px;
+
+            border-radius:24px;
+
+            transition:0.4s;
+        }
+
+        .timeline-content:hover{
+
+            transform:translateY(-6px);
+
+            box-shadow:
+                0 10px 25px rgba(0,198,255,0.15);
+        }
+
+        .timeline-content h3{
+
+            color:var(--primary);
+
+            margin-bottom:10px;
+        }
+
+        .timeline-content p{
+
+            color:var(--text);
+
+            line-height:1.8;
+        }
+
+        .timeline-dot{
+
+            position:absolute;
+
+            top:35px;
+
+            width:20px;
+            height:20px;
+
+            border-radius:50%;
+
+            background:#00c6ff;
+
+            border:4px solid #071421;
+
+            box-shadow:
+                0 0 15px rgba(0,198,255,0.5);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot{
+
+            right:-10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot{
+
+            left:-10px;
+        }
+
+        /* ================= STATS ================= */
+
+        .stats{
+
+            display:grid;
+
+            grid-template-columns:
+                repeat(auto-fit,minmax(180px,1fr));
+
+            gap:22px;
+
+            margin-top:60px;
+        }
+
+        .stat-card{
+
+            background:
+                rgba(255,255,255,0.04);
+
+            border:
+                1px solid var(--border);
+
+            border-radius:24px;
+
+            padding:30px;
+
+            text-align:center;
+
+            transition:0.4s;
+        }
+
+        .stat-card:hover{
+
+            transform:
+                translateY(-8px)
+                scale(1.02);
+
+            box-shadow:
+                0 10px 25px rgba(0,198,255,0.15);
+        }
+
+        .stat-card h2{
+
+            font-size:42px;
+
+            color:var(--primary);
+
+            margin-bottom:10px;
+
+            font-weight:700;
+        }
+
+        .stat-card p{
+
+            color:var(--text);
+
+            margin:0;
+        }
+
+        /* ================= GALLERY ================= */
+
+        .gallery-title{
+
+            text-align:center;
+
+            margin-top:70px;
+
+            margin-bottom:35px;
+
+            font-size:38px;
+
+            color:var(--primary);
+
+            font-weight:700;
+        }
+
+        .gallery{
+
+            display:grid;
+
+            grid-template-columns:
+                repeat(auto-fit,minmax(250px,1fr));
+
+            gap:20px;
+        }
+
+        .gallery img{
+
+            width:100%;
+
+            height:220px;
+
+            object-fit:cover;
+
+            border-radius:24px;
+
+            border:
+                1px solid var(--border);
+
+            transition:0.5s;
+        }
+
+        .gallery img:hover{
+
+            transform:
+                scale(1.04)
+                rotate(1deg);
+
+            box-shadow:
+                0 10px 30px rgba(0,198,255,0.2);
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer{
+
+            text-align:center;
+
+            padding:25px;
+
+            border-radius:24px;
+
+            background:
+                rgba(255,255,255,0.04);
+
+            border:
+                1px solid var(--border);
+
+            color:var(--text);
+        }
+
+        /* ================= ANIMATION ================= */
+
+        @keyframes fadeIn{
+
+            from{
+                opacity:0;
+                transform:translateY(40px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @keyframes float1{
+
+            0%{
+                transform:translateY(0);
+            }
+
+            50%{
+                transform:translateY(40px);
+            }
+
+            100%{
+                transform:translateY(0);
+            }
+        }
+
+        @keyframes float2{
+
+            0%{
+                transform:translateY(0);
+            }
+
+            50%{
+                transform:translateY(-40px);
+            }
+
+            100%{
+                transform:translateY(0);
+            }
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width:900px){
+
+            .timeline::before{
+                left:10px;
+            }
+
+            .timeline-item{
+
+                width:100%;
+
+                left:0 !important;
+
+                padding-left:45px;
+
+                padding-right:10px;
+
+                text-align:left !important;
+            }
+
+            .timeline-dot{
+
+                left:0 !important;
+            }
+        }
+
+        @media(max-width:768px){
+
+            .menu-toggle{
+                display:block;
+            }
+
+            .sidebar{
+                left:-320px;
+            }
+
+            .sidebar.show{
+                left:0;
+            }
+
+            .main{
+
+                margin-left:0;
+
+                padding:95px 18px 25px;
+            }
+
+            .glass{
+                padding:30px 22px;
+            }
+
+            .title{
+                font-size:36px;
+            }
+
+            .desc{
+                font-size:15px;
+            }
+
+            .activity-card{
+                padding:28px 22px;
+            }
+
+            .gallery img{
+                height:180px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MOBILE BUTTON -->
+
+    <button class="menu-toggle"
+        onclick="toggleMenu()">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar"
+        id="sidebar">
+
+        <div class="profile">
+
+    <div class="logo-frame">
+        <img src="logo.png" alt="Logo">
+    </div>
+
+    <h2>
+           Nguyễn Trọng Văn
+        </h2>
+
+    </div>
+
+        <!-- MENU -->
+
+        <ul class="menu">
+
+            <li>
+                <a href="index.html">
+                    🏠 Giới thiệu
+                </a>
+            </li>
+
+            <li>
+                <a href="trainghiem.html">
+                    🎮 Trải nghiệm
+                </a>
+            </li>
+
+            <li>
+                <a href="kinhnghiem.html">
+                    💻 Kinh nghiệm
+                </a>
+            </li>
+
+            <li>
+                <a href="kynang.html">
+                    🚀 Kỹ năng
+                </a>
+            </li>
+
+            <li>
+                <a href="sothich.html">
+                    ❤️ Sở thích
+                </a>
+            </li>
+            <li>
+                    <a href="nghenhac.html">
+                    🎧 Nghe nhạc
+                </a>
+            </li>
+            <li class="active">
+                <a href="hoatdong.html">
+                    🎵 Hoạt động
+                </a>
+            </li>
+
+            <li>
+                <a href="lienhe.html">
+                    📞 Liên hệ
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <section class="glass">
+
+            <!-- TITLE -->
+
+            <h1 class="title">
+
+                🎵 Hoạt động của tôi
+
+            </h1>
+
+            <p class="desc">
+
+                Tôi thường tham gia học tập, lập trình,
+                thiết kế giao diện website, nghe nhạc,
+                khám phá công nghệ mới và xây dựng
+                các dự án Front-End hiện đại để nâng cao kỹ năng.
+
+            </p>
+
+            <!-- VIDEO -->
+
+<section class="glass">
+
+    <h2 class="section-title">
+        🎬 Video giới thiệu
+    </h2>
+
+    <div class="text-center">
+
+        <video width="100%" controls muted
+            style="
+                max-width:900px;
+                border-radius:25px;
+                box-shadow:0 10px 30px rgba(0,0,0,0.5);
+            ">
+
+            <source src="intro-video.mp4"
+                type="video/mp4">
+
+            Trình duyệt không hỗ trợ video.
+
+        </video>
+
+    </div>
+
+</section>
+
+            <!-- AUDIO -->
+
+            <div class="audio-box">
+
+                <audio controls>
+
+                    <source src="music.mp3"
+                        type="audio/mpeg">
+
+                </audio>
+
+            </div>
+
+            <!-- GRID -->
+
+            <div class="activity-grid">
+
+                <!-- CARD -->
+
+                <div class="activity-card">
+
+                    <div class="activity-icon">
+                        💻
+                    </div>
+
+                    <h3>
+                        Lập trình
+                    </h3>
+
+                    <p>
+
+                        Học HTML, CSS, Bootstrap,
+                        JavaScript và phát triển
+                        website hiện đại với UI/UX đẹp.
+
+                    </p>
+
+                </div>
+
+                <!-- CARD -->
+
+                <div class="activity-card">
+
+                    <div class="activity-icon">
+                        🎧
+                    </div>
+
+                    <h3>
+                        Nghe nhạc
+                    </h3>
+
+                    <p>
+
+                        Âm nhạc giúp thư giãn,
+                        tăng cảm hứng sáng tạo
+                        và tập trung học tập.
+
+                    </p>
+
+                </div>
+
+                <!-- CARD -->
+
+                <div class="activity-card">
+
+                    <div class="activity-icon">
+                        🎮
+                    </div>
+
+                    <h3>
+                        Giải trí
+                    </h3>
+
+                    <p>
+
+                        Chơi game, xem phim
+                        và khám phá công nghệ
+                        mới mỗi ngày.
+
+                    </p>
+
+                </div>
+
+                <!-- CARD -->
+
+                <div class="activity-card">
+
+                    <div class="activity-icon">
+                        📚
+                    </div>
+
+                    <h3>
+                        Học tập
+                    </h3>
+
+                    <p>
+
+                        Tìm hiểu công nghệ web mới,
+                        UI/UX hiện đại và tối ưu
+                        trải nghiệm người dùng.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- TIMELINE -->
+
+            <h2 class="timeline-title">
+                🚀 Hành trình phát triển
+            </h2>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <div class="timeline-content">
+
+                        <h3>
+                            2024
+                        </h3>
+
+                        <p>
+
+                            Bắt đầu học HTML, CSS
+                            và xây dựng các website cơ bản.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <div class="timeline-content">
+
+                        <h3>
+                            2025
+                        </h3>
+
+                        <p>
+
+                            Phát triển Portfolio,
+                            học Responsive và Bootstrap nâng cao.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <div class="timeline-content">
+
+                        <h3>
+                            2026
+                        </h3>
+
+                        <p>
+
+                            Hoàn thiện giao diện hiện đại,
+                            tối ưu UI/UX và animation website.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- STATS -->
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <h2>5+</h2>
+
+                    <p>
+                        Dự án Website
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h2>2+</h2>
+
+                    <p>
+                        Năm học Front-End
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h2>100%</h2>
+
+                    <p>
+                        Đam mê sáng tạo
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <h2>24/7</h2>
+
+                    <p>
+                        Học tập & phát triển
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- GALLERY -->
+
+            <h2 class="gallery-title">
+                📸 Khoảnh khắc hoạt động
+            </h2>
+
+            <div class="gallery">
+
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200"
+                    alt="Coding">
+
+                <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1200"
+                    alt="Music">
+
+                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200"
+                    alt="Teamwork">
+
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200"
+                    alt="Technology">
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            © 2026 - Nguyễn Trọng Văn - DA25TTD with ❤️
+
+        </footer>
+
+    </main>
+
+    <!-- SCRIPT -->
+
+    <script>
+
+        function toggleMenu(){
+
+            document
+                .getElementById("sidebar")
+                .classList
+                .toggle("show");
+        }
+
+        // AUTO CLOSE MENU MOBILE
+
+        document.querySelectorAll(".menu a")
+        .forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                if(window.innerWidth < 768){
+
+                    document
+                        .getElementById("sidebar")
+                        .classList
+                        .remove("show");
+                }
+            });
+
+        });
+
+        // ANIMATION SCROLL
+
+        const cards =
+            document.querySelectorAll(
+                ".activity-card,.stat-card,.timeline-content"
+            );
+
+        window.addEventListener("scroll", () => {
+
+            cards.forEach(card => {
+
+                const top =
+                    card.getBoundingClientRect().top;
+
+                if(top < window.innerHeight - 80){
+
+                    card.style.opacity = "1";
+
+                    card.style.transform =
+                        "translateY(0)";
+                }
+
+            });
+
+        });
+
+        cards.forEach(card => {
+
+            card.style.opacity = "0";
+
+            card.style.transform =
+                "translateY(40px)";
+
+            card.style.transition =
+                "0.8s ease";
+        });
+
+    </script>
+
+</body>
+
+</html>
